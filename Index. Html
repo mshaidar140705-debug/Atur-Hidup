@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SISTEM — Panduan Hidup Modern</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --bg:#0A0A0A;
+  --surface:#111111;
+  --surface2:#181818;
+  --border:#252525;
+  --border2:#333;
+  --text:#E8E4DC;
+  --muted:#5A5750;
+  --muted2:#7A7570;
+  --accent:#C8F135;
+  --accent2:#F1C835;
+  --red:#F13535;
+  --blue:#35C8F1;
+  --mono:'IBM Plex Mono',monospace;
+  --serif:'Playfair Display',serif;
+  --sans:'IBM Plex Sans',sans-serif;
+}
+
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);font-size:15px;line-height:1.65;overflow-x:hidden;cursor:crosshair}
+a{color:inherit;text-decoration:none}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--border2)}
+
+/* NOISE OVERLAY */
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:999;opacity:0.35
+}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 3%;height:52px;
+  border-bottom:1px solid var(--border);
+  background:rgba(10,10,10,0.92);backdrop-filter:blur(16px)
+}
+.nav-logo{font-family:var(--mono);font-size:0.82rem;letter-spacing:0.18em;color:var(--accent);font-weight:500}
+.nav-status{display:flex;align-items:center;gap:20px}
+.nav-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
+.nav-time{font-family:var(--mono);font-size:0.72rem;color:var(--muted2);letter-spacing:0.06em}
+.nav-links{display:flex;gap:2rem}
+.nav-links a{font-family:var(--mono);font-size:0.72rem;color:var(--muted2);letter-spacing:0.1em;text-transform:uppercase;transition:color 0.2s}
+.nav-links a:hover{color:var(--text)}
+
+/* HERO */
+.hero{
+  padding:120px 3% 80px;
+  display:grid;grid-template-columns:1fr 420px;gap:60px;
+  max-width:1200px;margin:0 auto;align-items:start
+}
+.hero-eyebrow{
+  font-family:var(--mono);font-size:0.72rem;letter-spacing:0.18em;
+  color:var(--accent);text-transform:uppercase;margin-bottom:1.5rem;
+  display:flex;align-items:center;gap:10px
+}
+.hero-eyebrow::before{content:'▶';font-size:0.55rem}
+.hero-h1{
+  font-family:var(--serif);font-size:clamp(3rem,5.5vw,5.5rem);
+  font-weight:900;line-height:1.02;letter-spacing:-0.02em;
+  margin-bottom:1.5rem
+}
+.hero-h1 em{font-style:italic;color:var(--accent)}
+.hero-h1 .cross{color:var(--muted)}
+.hero-sub{color:var(--muted2);font-size:0.95rem;max-width:480px;margin-bottom:2.5rem;line-height:1.75;font-weight:300}
+
+.hero-cta-row{display:flex;gap:12px;align-items:center}
+.btn-primary{
+  font-family:var(--mono);font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;
+  background:var(--accent);color:#0A0A0A;font-weight:500;
+  padding:12px 24px;border:none;cursor:crosshair;
+  transition:all 0.2s;display:inline-block
+}
+.btn-primary:hover{background:var(--accent2);transform:translate(-2px,-2px)}
+.btn-ghost{
+  font-family:var(--mono);font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;
+  background:none;color:var(--muted2);border:1px solid var(--border2);
+  padding:12px 24px;cursor:crosshair;transition:all 0.2s
+}
+.btn-ghost:hover{color:var(--text);border-color:var(--text)}
+
+/* HERO SIDEBAR */
+.hero-sidebar{padding-top:8px}
+.data-block{
+  border:1px solid var(--border);padding:1.2rem 1.4rem;
+  margin-bottom:12px;position:relative;transition:border-color 0.2s
+}
+.data-block:hover{border-color:var(--border2)}
+.data-block::before{
+  content:attr(data-idx);
+  position:absolute;top:12px;right:14px;
+  font-family:var(--mono);font-size:0.65rem;color:var(--muted);letter-spacing:0.1em
+}
+.data-label{font-family:var(--mono);font-size:0.65rem;color:var(--muted);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:6px}
+.data-val{font-family:var(--serif);font-size:2rem;font-weight:700;line-height:1;color:var(--text)}
+.data-val.green{color:var(--accent)}
+.data-val.yellow{color:var(--accent2)}
+.data-desc{font-size:0.78rem;color:var(--muted2);margin-top:4px;font-weight:300}
+
+/* SECTION */
+.section{padding:80px 3%;max-width:1200px;margin:0 auto}
+.sec-head{
+  display:flex;align-items:flex-start;gap:40px;
+  padding-bottom:40px;border-bottom:1px solid var(--border);margin-bottom:48px
+}
+.sec-num{font-family:var(--mono);font-size:0.65rem;color:var(--muted);letter-spacing:0.1em;padding-top:6px;min-width:60px}
+.sec-title{font-family:var(--serif);font-size:clamp(1.8rem,3vw,2.8rem);font-weight:700;line-height:1.1;letter-spacing:-0.02em}
+.sec-title em{font-style:italic;color:var(--accent)}
+
+/* DIVIDER */
+hr{border:none;border-top:1px solid var(--border);margin:0}
+
+/* MANIFESTO SCROLL */
+.manifesto{padding:60px 3%;background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);overflow:hidden}
+.manifesto-track{display:flex;gap:60px;width:max-content;animation:scroll-left 30s linear infinite}
+@keyframes scroll-left{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.manifesto-item{
+  font-family:var(--mono);font-size:0.75rem;letter-spacing:0.15em;
+  text-transform:uppercase;color:var(--muted);white-space:nowrap;
+  display:flex;align-items:center;gap:60px
+}
+.manifesto-item span{color:var(--accent)}
+
+/* ARTICLE GRID */
+.article-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--border)}
+.article-card{
+  background:var(--bg);padding:2rem 1.8rem;
+  transition:background 0.25s;cursor:default;position:relative;overflow:hidden
+}
+.article-card:hover{background:var(--surface)}
+.article-card::after{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:var(--accent);transform:scaleY(0);transform-origin:bottom;
+  transition:transform 0.3s ease
+}
+.article-card:hover::after{transform:scaleY(1)}
+.a-tag{
+  font-family:var(--mono);font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:1rem;display:block
+}
+.a-title{font-family:var(--serif);font-size:1.25rem;font-weight:700;line-height:1.2;margin-bottom:0.8rem;letter-spacing:-0.01em}
+.a-body{font-size:0.83rem;color:var(--muted2);line-height:1.7;font-weight:300}
+.a-num{
+  font-family:var(--mono);font-size:2.5rem;font-weight:300;
+  color:var(--border2);position:absolute;bottom:1.5rem;right:1.5rem;line-height:1
+}
+
+/* FEATURED ARTICLE */
+.featured{
+  display:grid;grid-template-columns:1fr 1fr;
+  border:1px solid var(--border);margin-bottom:1px
+}
+.featured-content{padding:3rem;border-right:1px solid var(--border)}
+.featured-tag{font-family:var(--mono);font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--accent2);margin-bottom:1rem;display:block}
+.featured-title{font-family:var(--serif);font-size:clamp(1.5rem,2.5vw,2.2rem);font-weight:900;line-height:1.1;letter-spacing:-0.02em;margin-bottom:1.2rem}
+.featured-body{font-size:0.88rem;color:var(--muted2);line-height:1.75;font-weight:300;margin-bottom:2rem}
+.featured-visual{
+  padding:3rem;display:flex;flex-direction:column;
+  justify-content:center;background:var(--surface)
+}
+
+/* RULE PILLS */
+.rule-list{display:flex;flex-direction:column;gap:10px}
+.rule{
+  display:flex;align-items:flex-start;gap:14px;
+  padding:14px 16px;border:1px solid var(--border);
+  transition:border-color 0.2s,background 0.2s
+}
+.rule:hover{border-color:var(--border2);background:var(--surface2)}
+.rule-num{
+  font-family:var(--mono);font-size:0.65rem;color:var(--accent);
+  min-width:24px;margin-top:2px;letter-spacing:0.05em
+}
+.rule-text strong{display:block;font-size:0.88rem;font-weight:500;margin-bottom:2px;color:var(--text)}
+.rule-text span{font-size:0.78rem;color:var(--muted2)}
+
+/* INTERACTIVE TOOLS */
+.tools-layout{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border)}
+.tool-panel{background:var(--bg);padding:2.5rem}
+
+.tool-title{
+  font-family:var(--mono);font-size:0.72rem;letter-spacing:0.18em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:1.8rem;
+  display:flex;align-items:center;gap:8px
+}
+.tool-title::before{content:'//';color:var(--accent);font-size:0.65rem}
+
+/* HABIT TRACKER */
+.habit-grid{display:flex;flex-direction:column;gap:10px;margin-bottom:1.5rem}
+.habit-row{display:flex;align-items:center;gap:12px}
+.habit-name{font-family:var(--mono);font-size:0.72rem;color:var(--muted2);width:100px;letter-spacing:0.04em;flex-shrink:0}
+.habit-days{display:flex;gap:5px}
+.habit-day{
+  width:26px;height:26px;border:1px solid var(--border2);
+  cursor:crosshair;transition:all 0.15s;display:flex;align-items:center;justify-content:center;
+  font-size:0;
+}
+.habit-day:hover{border-color:var(--accent);background:rgba(200,241,53,0.1)}
+.habit-day.on{background:var(--accent);border-color:var(--accent)}
+.habit-day.on::after{content:'✓';font-size:11px;color:#0A0A0A;font-weight:700}
+.habit-pct{font-family:var(--mono);font-size:0.65rem;color:var(--muted);margin-left:8px;min-width:32px}
+.habit-legend{display:flex;gap:20px;font-family:var(--mono);font-size:0.65rem;color:var(--muted);letter-spacing:0.08em}
+
+/* MOOD CHECK */
+.mood-wrap{display:flex;flex-direction:column;gap:14px}
+.mood-q{font-size:0.88rem;color:var(--muted2);margin-bottom:0.8rem;font-weight:300}
+.mood-options{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1rem}
+.mood-opt{
+  font-family:var(--mono);font-size:0.72rem;letter-spacing:0.06em;
+  background:none;border:1px solid var(--border2);color:var(--muted2);
+  padding:8px 14px;cursor:crosshair;transition:all 0.2s
+}
+.mood-opt:hover{border-color:var(--text);color:var(--text)}
+.mood-opt.sel{border-color:var(--accent);color:var(--accent);background:rgba(200,241,53,0.08)}
+.mood-result{
+  font-family:var(--mono);font-size:0.78rem;color:var(--accent);
+  padding:12px 16px;border-left:2px solid var(--accent);
+  background:rgba(200,241,53,0.05);display:none;line-height:1.6
+}
+.mood-result.show{display:block}
+
+/* SLEEP CALC */
+.sleep-row{display:flex;gap:10px;align-items:center;margin-bottom:1rem}
+.sleep-input{
+  background:var(--surface);border:1px solid var(--border2);
+  color:var(--text);font-family:var(--mono);font-size:0.88rem;
+  padding:10px 14px;width:130px;cursor:crosshair
+}
+.sleep-input:focus{outline:none;border-color:var(--accent)}
+.sleep-btn{
+  background:var(--accent);color:#0A0A0A;border:none;
+  font-family:var(--mono);font-size:0.72rem;letter-spacing:0.1em;
+  text-transform:uppercase;padding:10px 18px;cursor:crosshair;
+  transition:all 0.2s;font-weight:500
+}
+.sleep-btn:hover{background:var(--accent2)}
+.sleep-results{display:flex;flex-direction:column;gap:6px;margin-top:4px}
+.sleep-slot{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:8px 12px;border:1px solid var(--border);
+  font-family:var(--mono);font-size:0.78rem;transition:border-color 0.2s
+}
+.sleep-slot:hover{border-color:var(--border2)}
+.sleep-slot .t{color:var(--accent)}
+.sleep-slot .c{color:var(--muted)}
+.sleep-slot.best{border-color:var(--accent);background:rgba(200,241,53,0.05)}
+.sleep-slot.best .t{color:var(--accent)}
+
+/* EXPENSE SPLIT */
+.exp-wrap{}
+.exp-row{display:flex;gap:8px;margin-bottom:8px}
+.exp-input{
+  background:var(--surface);border:1px solid var(--border2);color:var(--text);
+  font-family:var(--mono);font-size:0.82rem;padding:9px 12px;flex:1;
+}
+.exp-input:focus{outline:none;border-color:var(--accent)}
+.exp-input::placeholder{color:var(--muted)}
+.exp-add-btn{
+  background:none;border:1px solid var(--border2);color:var(--muted2);
+  font-family:var(--mono);font-size:0.78rem;padding:9px 14px;cursor:crosshair;
+  transition:all 0.2s;white-space:nowrap
+}
+.exp-add-btn:hover{border-color:var(--accent);color:var(--accent)}
+.exp-people{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.exp-person{
+  font-family:var(--mono);font-size:0.7rem;padding:4px 10px;
+  border:1px solid var(--border2);color:var(--muted2);
+  display:flex;align-items:center;gap:6px
+}
+.exp-person button{background:none;border:none;color:var(--muted);cursor:pointer;font-size:0.75rem;line-height:1;padding:0}
+.exp-person button:hover{color:var(--red)}
+.exp-result-wrap{margin-top:10px}
+.exp-result-row{
+  display:flex;justify-content:space-between;
+  padding:8px 12px;border-bottom:1px solid var(--border);
+  font-family:var(--mono);font-size:0.78rem
+}
+.exp-result-row:last-child{border-bottom:none}
+.exp-result-row .name{color:var(--muted2)}
+.exp-result-row .amt{color:var(--accent)}
+
+/* QUOTE */
+.quote-section{
+  padding:80px 3%;text-align:center;
+  border-top:1px solid var(--border);border-bottom:1px solid var(--border)
+}
+.quote-text{
+  font-family:var(--serif);font-size:clamp(1.4rem,2.5vw,2.2rem);
+  font-style:italic;font-weight:700;line-height:1.35;
+  max-width:800px;margin:0 auto 1.2rem;letter-spacing:-0.01em
+}
+.quote-src{font-family:var(--mono);font-size:0.72rem;color:var(--muted);letter-spacing:0.12em;text-transform:uppercase}
+.quote-nav{display:flex;gap:12px;justify-content:center;margin-top:2rem}
+.q-btn{
+  background:none;border:1px solid var(--border2);color:var(--muted);
+  font-family:var(--mono);font-size:0.72rem;padding:8px 18px;cursor:crosshair;
+  transition:all 0.2s;letter-spacing:0.08em
+}
+.q-btn:hover{border-color:var(--text);color:var(--text)}
+
+/* PROGRESS BARS */
+.progress-section{display:flex;flex-direction:column;gap:20px}
+.prog-item{}
+.prog-label{display:flex;justify-content:space-between;margin-bottom:8px}
+.prog-name{font-family:var(--mono);font-size:0.72rem;letter-spacing:0.08em;color:var(--muted2)}
+.prog-val{font-family:var(--mono);font-size:0.72rem;color:var(--accent)}
+.prog-track{height:4px;background:var(--border2);position:relative;overflow:hidden}
+.prog-bar{height:100%;background:var(--accent);transition:width 1.2s cubic-bezier(0.22,1,0.36,1);width:0}
+.prog-bar.blue{background:var(--blue)}
+.prog-bar.yellow{background:var(--accent2)}
+.prog-bar.red{background:var(--red)}
+
+/* FOOTER */
+footer{
+  padding:3rem 3%;border-top:1px solid var(--border);
+  display:flex;justify-content:space-between;align-items:center
+}
+.footer-logo{font-family:var(--mono);font-size:0.82rem;letter-spacing:0.18em;color:var(--accent)}
+.footer-note{font-family:var(--mono);font-size:0.65rem;color:var(--muted);letter-spacing:0.08em}
+
+/* ANIMATIONS */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity 0.7s ease,transform 0.7s ease}
+.reveal.in{opacity:1;transform:translateY(0)}
+
+@media(max-width:768px){
+  .hero{grid-template-columns:1fr;gap:40px;padding:100px 4% 60px}
+  .hero-sidebar{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .featured{grid-template-columns:1fr}
+  .featured-content{border-right:none;border-bottom:1px solid var(--border)}
+  .article-grid{grid-template-columns:1fr}
+  .tools-layout{grid-template-columns:1fr}
+  .nav-links{display:none}
+  footer{flex-direction:column;gap:12px;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">SISTEM.ID</div>
+  <div class="nav-links">
+    <a href="#insight">Insight</a>
+    <a href="#rules">Aturan</a>
+    <a href="#tools">Tools</a>
+    <a href="#quote">Kutipan</a>
+  </div>
+  <div class="nav-status">
+    <div class="nav-dot"></div>
+    <div class="nav-time" id="nav-clock">--:--:--</div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div>
+    <div class="hero-eyebrow">Panduan hidup tanpa basa-basi</div>
+    <h1 class="hero-h1">
+      Hidup<br>
+      yang <em>lebih</em><br>
+      <span class="cross">teratur.</span>
+    </h1>
+    <p class="hero-sub">Fakta, tips, dan tools praktis soal kesehatan, uang, tidur, dan produktivitas — dikemas tanpa omong kosong.</p>
+    <div class="hero-cta-row">
+      <a href="#insight" class="btn-primary">Mulai Baca</a>
+      <a href="#tools" class="btn-ghost">Buka Tools</a>
+    </div>
+  </div>
+  <div class="hero-sidebar">
+    <div class="data-block" data-idx="01">
+      <div class="data-label">Tidur Ideal</div>
+      <div class="data-val green">7–9</div>
+      <div class="data-desc">jam per malam, dewasa</div>
+    </div>
+    <div class="data-block" data-idx="02">
+      <div class="data-label">Tabungan</div>
+      <div class="data-val yellow">20%</div>
+      <div class="data-desc">dari penghasilan</div>
+    </div>
+    <div class="data-block" data-idx="03">
+      <div class="data-label">Air Putih</div>
+      <div class="data-val">2L</div>
+      <div class="data-desc">target harian</div>
+    </div>
+    <div class="data-block" data-idx="04">
+      <div class="data-label">Deep Work</div>
+      <div class="data-val green">4h</div>
+      <div class="data-desc">optimal per hari</div>
+    </div>
+  </div>
+</div>
+
+<!-- TICKER -->
+<div class="manifesto">
+  <div class="manifesto-track" id="ticker">
+    <div class="manifesto-item">
+      TIDUR ADALAH PRODUKTIVITAS &nbsp;·&nbsp; <span>BUKAN KELEMAHAN</span> &nbsp;·&nbsp;
+      OLAHRAGA 30 MENIT SEHARI &nbsp;·&nbsp; <span>MULAI SEKARANG</span> &nbsp;·&nbsp;
+      DANA DARURAT DULU &nbsp;·&nbsp; <span>INVESTASI KEMUDIAN</span> &nbsp;·&nbsp;
+      NOTIFIKASI ADALAH GANGGUAN &nbsp;·&nbsp; <span>MATIKAN SAAT FOKUS</span> &nbsp;·&nbsp;
+      KONSISTEN &gt; SEMPURNA &nbsp;·&nbsp; <span>SELALU</span> &nbsp;·&nbsp;
+    </div>
+    <div class="manifesto-item" aria-hidden="true">
+      TIDUR ADALAH PRODUKTIVITAS &nbsp;·&nbsp; <span>BUKAN KELEMAHAN</span> &nbsp;·&nbsp;
+      OLAHRAGA 30 MENIT SEHARI &nbsp;·&nbsp; <span>MULAI SEKARANG</span> &nbsp;·&nbsp;
+      DANA DARURAT DULU &nbsp;·&nbsp; <span>INVESTASI KEMUDIAN</span> &nbsp;·&nbsp;
+      NOTIFIKASI ADALAH GANGGUAN &nbsp;·&nbsp; <span>MATIKAN SAAT FOKUS</span> &nbsp;·&nbsp;
+      KONSISTEN &gt; SEMPURNA &nbsp;·&nbsp; <span>SELALU</span> &nbsp;·&nbsp;
+    </div>
+  </div>
+</div>
+
+<!-- INSIGHT -->
+<section class="section reveal" id="insight">
+  <div class="sec-head">
+    <div class="sec-num">01 / INSIGHT</div>
+    <h2 class="sec-title">Yang perlu kamu<br><em>benar-benar</em> tahu</h2>
+  </div>
+
+  <!-- FEATURED -->
+  <div class="featured reveal">
+    <div class="featured-content">
+      <span class="featured-tag">★ Utama</span>
+      <h3 class="featured-title">Kenapa kamu terus capek padahal sudah "cukup tidur"?</h3>
+      <p class="featured-body">Durasi tidur bukan satu-satunya faktor. Kualitas tidur — berapa lama kamu di fase deep sleep dan REM — jauh lebih menentukan. Alkohol, layar HP sebelum tidur, dan jam tidur yang tidak konsisten bisa memotong fase-fase ini tanpa kamu sadar.<br><br>Solusi paling simpel: tidur dan bangun di jam yang sama setiap hari, termasuk akhir pekan. Ritme sirkadian yang stabil mengubah kualitas tidur lebih dari suplemen manapun.</p>
+      <a href="#tools" class="btn-primary" style="font-size:0.72rem">Cek Kalkulator Tidur →</a>
+    </div>
+    <div class="featured-visual">
+      <div class="progress-section" id="sleep-stages">
+        <div class="prog-item">
+          <div class="prog-label"><span class="prog-name">LIGHT SLEEP</span><span class="prog-val">50%</span></div>
+          <div class="prog-track"><div class="prog-bar blue" data-w="50"></div></div>
+        </div>
+        <div class="prog-item">
+          <div class="prog-label"><span class="prog-name">DEEP SLEEP</span><span class="prog-val">20%</span></div>
+          <div class="prog-track"><div class="prog-bar" data-w="20"></div></div>
+        </div>
+        <div class="prog-item">
+          <div class="prog-label"><span class="prog-name">REM SLEEP</span><span class="prog-val">25%</span></div>
+          <div class="prog-track"><div class="prog-bar yellow" data-w="25"></div></div>
+        </div>
+        <div class="prog-item">
+          <div class="prog-label"><span class="prog-name">AWAKE</span><span class="prog-val">5%</span></div>
+          <div class="prog-track"><div class="prog-bar red" data-w="5"></div></div>
+        </div>
+      </div>
+      <p style="font-family:var(--mono);font-size:0.65rem;color:var(--muted);margin-top:1.5rem;letter-spacing:0.08em">DISTRIBUSI TIDUR IDEAL ORANG DEWASA</p>
+    </div>
+  </div>
+
+  <!-- ARTICLE GRID -->
+  <div class="article-grid reveal">
+    <div class="article-card">
+      <span class="a-tag">Keuangan</span>
+      <h3 class="a-title">Aturan 50-30-20 yang banyak orang salah terapkan</h3>
+      <p class="a-body">50% kebutuhan, 30% keinginan, 20% tabungan. Tapi "kebutuhan" sering jadi alibi — streaming, langganan, dan makan di luar sering masuk sini padahal itu keinginan.</p>
+      <div class="a-num">01</div>
+    </div>
+    <div class="article-card">
+      <span class="a-tag">Mental</span>
+      <h3 class="a-title">Burnout bukan sekadar kelelahan biasa</h3>
+      <p class="a-body">Tiga tanda klasik: kelelahan ekstrem, sinis terhadap pekerjaan, dan merasa tidak efektif. Ketiganya harus ada sekaligus — kalau cuma capek, itu bukan burnout.</p>
+      <div class="a-num">02</div>
+    </div>
+    <div class="article-card">
+      <span class="a-tag">Nutrisi</span>
+      <h3 class="a-title">Karbohidrat bukan musuh, gulalah yang bermasalah</h3>
+      <p class="a-body">Nasi, roti gandum, ubi — semua oke dalam porsi wajar. Yang merusak adalah gula tambahan dan ultraprocessed food yang lonjakan gula darahnya cepat dan tinggi.</p>
+      <div class="a-num">03</div>
+    </div>
+    <div class="article-card">
+      <span class="a-tag">Produktivitas</span>
+      <h3 class="a-title">Multitasking menurunkan IQ sementara sebesar 10 poin</h3>
+      <p class="a-body">Studi Universitas London. Otak tidak benar-benar paralel — ia beralih cepat antar tugas. Setiap switch butuh "warm-up" lagi, membuang waktu dan energi kognitif.</p>
+      <div class="a-num">04</div>
+    </div>
+    <div class="article-card">
+      <span class="a-tag">Kesehatan</span>
+      <h3 class="a-title">10 menit jalan kaki setelah makan, dampaknya nyata</h3>
+      <p class="a-body">Turunkan lonjakan gula darah post-meal secara signifikan. Tidak perlu gym, tidak perlu sepatu khusus. Cukup berdiri dan bergerak setelah makan siang.</p>
+      <div class="a-num">05</div>
+    </div>
+    <div class="article-card">
+      <span class="a-tag">Kebiasaan</span>
+      <h3 class="a-title">Identitas dulu, baru habit — bukan sebaliknya</h3>
+      <p class="a-body">Orang yang berhasil membangun kebiasaan tidak bilang "saya sedang diet" tapi "saya orang yang makan sehat." Identitas membentuk perilaku lebih kuat dari motivasi.</p>
+      <div class="a-num">06</div>
+    </div>
+  </div>
+</section>
+
+<hr>
+
+<!-- RULES -->
+<section class="section reveal" id="rules">
+  <div class="sec-head">
+    <div class="sec-num">02 / ATURAN</div>
+    <h2 class="sec-title">12 aturan yang<br><em>benar-benar</em> berhasil</h2>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+    <div class="rule-list">
+      <div class="rule"><div class="rule-num">01</div><div class="rule-text"><strong>Tidur dan bangun di jam yang sama</strong><span>Termasuk weekend. Ritme sirkadian tidak kenal libur.</span></div></div>
+      <div class="rule"><div class="rule-num">02</div><div class="rule-text"><strong>Minum air sebelum kopi</strong><span>Dehidrasi pagi hari memperparah efek kafein yang memang diuretik.</span></div></div>
+      <div class="rule"><div class="rule-num">03</div><div class="rule-text"><strong>Tulis 3 prioritas sebelum buka HP</strong><span>Otak di pagi hari paling jernih. Gunakan sebelum algoritma mengambil alih.</span></div></div>
+      <div class="rule"><div class="rule-num">04</div><div class="rule-text"><strong>Dana darurat 3–6 bulan pengeluaran</strong><span>Bukan pilihan — ini pra-syarat sebelum investasi apapun.</span></div></div>
+      <div class="rule"><div class="rule-num">05</div><div class="rule-text"><strong>Berjemur 10–15 menit tiap pagi</strong><span>Vitamin D gratis, serotonin naik, ritme tidur membaik.</span></div></div>
+      <div class="rule"><div class="rule-num">06</div><div class="rule-text"><strong>Istirahat terjadwal, bukan spontan</strong><span>Istirahat yang tidak direncanakan sering berubah jadi doomscrolling.</span></div></div>
+    </div>
+    <div class="rule-list">
+      <div class="rule"><div class="rule-num">07</div><div class="rule-text"><strong>Matikan notifikasi saat deep work</strong><span>Satu notifikasi = 23 menit untuk kembali ke fokus penuh. Bukan mitos — ini riset.</span></div></div>
+      <div class="rule"><div class="rule-num">08</div><div class="rule-text"><strong>Otomatisasi tabungan di hari gajian</strong><span>Transfer langsung ke rekening lain sebelum sempat terpakai.</span></div></div>
+      <div class="rule"><div class="rule-num">09</div><div class="rule-text"><strong>Baca label nutrisi, fokus ke gula tambahan</strong><span>Bukan kalori total — gula tambahan adalah variabel yang paling berdampak.</span></div></div>
+      <div class="rule"><div class="rule-num">10</div><div class="rule-text"><strong>Journal 5 menit sebelum tidur</strong><span>3 hal yang berjalan baik hari ini. Rewire otak ke pola syukur, bukan khawatir.</span></div></div>
+      <div class="rule"><div class="rule-num">11</div><div class="rule-text"><strong>Evaluasi mingguan setiap Jumat sore</strong><span>Apa yang berhasil, apa yang tidak. 20 menit per minggu mengubah satu tahun.</span></div></div>
+      <div class="rule"><div class="rule-num">12</div><div class="rule-text"><strong>Hubungi seseorang yang kamu sayang</strong><span>Koneksi sosial adalah faktor terkuat dalam kebahagiaan jangka panjang. Riset Harvard, 80+ tahun.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<hr>
+
+<!-- TOOLS -->
+<section class="section reveal" id="tools">
+  <div class="sec-head">
+    <div class="sec-num">03 / TOOLS</div>
+    <h2 class="sec-title">Langsung<br><em>pakai</em> di sini</h2>
+  </div>
+
+  <div class="tools-layout">
+
+    <!-- HABIT TRACKER -->
+    <div class="tool-panel">
+      <div class="tool-title">Habit Tracker Minggu Ini</div>
+      <div class="habit-grid" id="habit-grid"></div>
+      <div class="habit-legend">
+        <span>MON TUE WED THU FRI SAT SUN</span>
+      </div>
+    </div>
+
+    <!-- MOOD CHECK -->
+    <div class="tool-panel">
+      <div class="tool-title">Cek Kondisi Hari Ini</div>
+      <div class="mood-wrap">
+        <p class="mood-q">Secara keseluruhan, hari ini kamu merasa...</p>
+        <div class="mood-options">
+          <button class="mood-opt" onclick="selectMood(this,'luar biasa')">Luar biasa</button>
+          <button class="mood-opt" onclick="selectMood(this,'baik')">Baik</button>
+          <button class="mood-opt" onclick="selectMood(this,'biasa')">Biasa aja</button>
+          <button class="mood-opt" onclick="selectMood(this,'lelah')">Lelah</button>
+          <button class="mood-opt" onclick="selectMood(this,'buruk')">Buruk</button>
+        </div>
+        <p class="mood-q">Level energi sekarang...</p>
+        <div class="mood-options">
+          <button class="mood-opt" onclick="selectEnergy(this,'tinggi')">Tinggi ⚡</button>
+          <button class="mood-opt" onclick="selectEnergy(this,'sedang')">Sedang</button>
+          <button class="mood-opt" onclick="selectEnergy(this,'rendah')">Rendah 🪫</button>
+        </div>
+        <div class="mood-result" id="mood-result"></div>
+      </div>
+    </div>
+
+    <!-- SLEEP CALCULATOR -->
+    <div class="tool-panel">
+      <div class="tool-title">Kalkulator Waktu Tidur</div>
+      <p style="font-size:0.82rem;color:var(--muted2);margin-bottom:1rem;font-weight:300">Mau bangun jam berapa? Hitung mundur waktu ideal untuk tidur.</p>
+      <div class="sleep-row">
+        <input type="time" class="sleep-input" id="wake-time" value="06:30">
+        <button class="sleep-btn" onclick="calcSleep()">Hitung</button>
+      </div>
+      <div class="sleep-results" id="sleep-results"></div>
+    </div>
+
+    <!-- EXPENSE SPLIT -->
+    <div class="tool-panel">
+      <div class="tool-title">Bagi Tagihan</div>
+      <p style="font-size:0.82rem;color:var(--muted2);margin-bottom:1rem;font-weight:300">Input total tagihan dan nama orang yang ikut bayar.</p>
+      <div class="exp-row">
+        <input type="number" class="exp-input" id="exp-total" placeholder="Total tagihan (Rp)">
+      </div>
+      <div class="exp-row">
+        <input type="text" class="exp-input" id="exp-name" placeholder="Nama orang" onkeydown="if(event.key==='Enter')addPerson()">
+        <button class="exp-add-btn" onclick="addPerson()">+ Tambah</button>
+      </div>
+      <div class="exp-people" id="exp-people"></div>
+      <button class="sleep-btn" onclick="splitExp()" style="margin-bottom:10px">Bagi Rata</button>
+      <div class="exp-result-wrap" id="exp-result"></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- QUOTE -->
+<div class="quote-section reveal" id="quote">
+  <div class="quote-text" id="q-text">"Kamu tidak perlu melihat seluruh tangga — cukup ambil satu langkah pertama."</div>
+  <div class="quote-src" id="q-src">— Martin Luther King Jr.</div>
+  <div class="quote-nav">
+    <button class="q-btn" onclick="prevQ()">← Sebelumnya</button>
+    <button class="q-btn" onclick="nextQq()">Berikutnya →</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">SISTEM.ID</div>
+  <div class="footer-note">Konten informatif · Bukan pengganti saran medis atau keuangan profesional · 2025</div>
+</footer>
+
+<script>
+// CLOCK
+function tick(){
+  const n=new Date();
+  const pad=x=>String(x).padStart(2,'0');
+  document.getElementById('nav-clock').textContent=pad(n.getHours())+':'+pad(n.getMinutes())+':'+pad(n.getSeconds());
+}
+tick();setInterval(tick,1000);
+
+// REVEAL ON SCROLL
+const reveals=document.querySelectorAll('.reveal');
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in')}});
+},{threshold:0.08});
+reveals.forEach(r=>io.observe(r));
+
+// PROGRESS BARS
+const bars=document.querySelectorAll('.prog-bar');
+const barIO=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){e.target.style.width=e.target.dataset.w+'%';}
+  });
+},{threshold:0.3});
+bars.forEach(b=>barIO.observe(b));
+
+// HABIT TRACKER
+const habits=[
+  {name:'Olahraga',days:[1,0,1,0,1,0,0]},
+  {name:'Air 2L',days:[1,1,1,1,0,1,0]},
+  {name:'No HP pagi',days:[1,0,0,1,1,0,0]},
+  {name:'Tidur 23:00',days:[0,1,1,0,1,1,0]},
+  {name:'Jurnal',days:[1,1,0,1,0,0,0]},
+];
+
+function buildHabits(){
+  const g=document.getElementById('habit-grid');
+  g.innerHTML='';
+  habits.forEach((h,hi)=>{
+    const row=document.createElement('div');
+    row.className='habit-row';
+    const name=document.createElement('div');
+    name.className='habit-name';
+    name.textContent=h.name;
+    row.appendChild(name);
+    const days=document.createElement('div');
+    days.className='habit-days';
+    let cnt=h.days.filter(Boolean).length;
+    h.days.forEach((d,di)=>{
+      const cell=document.createElement('div');
+      cell.className='habit-day'+(d?' on':'');
+      cell.title=['Sen','Sel','Rab','Kam','Jum','Sab','Min'][di];
+      cell.onclick=()=>{
+        habits[hi].days[di]=habits[hi].days[di]?0:1;
+        buildHabits();
+      };
+      days.appendChild(cell);
+    });
+    row.appendChild(days);
+    const pct=document.createElement('div');
+    pct.className='habit-pct';
+    pct.textContent=Math.round(cnt/7*100)+'%';
+    row.appendChild(pct);
+    g.appendChild(row);
+  });
+}
+buildHabits();
+
+// MOOD
+let moodVal='',energyVal='';
+const moodAdvice={
+  'luar biasa_tinggi':'Mode on! Manfaatkan energi ini untuk tugas paling berat hari ini.',
+  'luar biasa_sedang':'Hari yang bagus. Prioritaskan 1–2 hal penting sebelum energi turun.',
+  'luar biasa_rendah':'Mood bagus tapi badan minta istirahat — jangan paksakan, dengarkan tubuhmu.',
+  'baik_tinggi':'Kondisi prima. Kerjakan deep work sekarang sebelum distraksi datang.',
+  'baik_sedang':'Solid. Selesaikan hal-hal rutin, simpan kreativitas untuk besok jika perlu.',
+  'baik_rendah':'Mulai dari tugas paling gampang dulu — momentum kecil membangun energi.',
+  'biasa_tinggi':'Energi ada, tinggal arahkan. Coba fokus 25 menit tanpa HP.',
+  'biasa_sedang':'Hari normal — cukup selesaikan prioritas utama, tidak perlu lebih.',
+  'biasa_rendah':'Coba minum air, berdiri, jalan 5 menit. Sering kali cukup untuk recharge.',
+  'lelah_tinggi':'Kecapekan tapi masih bisa jalan — jangan tambah beban baru hari ini.',
+  'lelah_sedang':'Sinyal jelas: tidur lebih awal malam ini. Batasi keputusan penting.',
+  'lelah_rendah':'Istirahat dulu. Tubuh tidak bisa ditipu — produktivitas maksimal butuh recovery.',
+  'buruk_tinggi':'Frustrasi berenergi — coba olahraga ringan untuk release ketegangan.',
+  'buruk_sedang':'Hubungi seseorang yang kamu percaya. Jangan dipendam sendiri.',
+  'buruk_rendah':'Satu hari buruk bukan cerminan hidupmu. Istirahat, besok mulai lagi.',
+};
+function selectMood(btn,val){
+  document.querySelectorAll('.mood-options:nth-of-type(1) .mood-opt').forEach(b=>b.classList.remove('sel'));
+  btn.classList.add('sel');moodVal=val;showMoodResult();
+}
+function selectEnergy(btn,val){
+  document.querySelectorAll('.mood-options:nth-of-type(2) .mood-opt').forEach(b=>b.classList.remove('sel'));
+  btn.classList.add('sel');energyVal=val;showMoodResult();
+}
+function showMoodResult(){
+  if(!moodVal||!energyVal)return;
+  const key=moodVal+'_'+energyVal;
+  const res=document.getElementById('mood-result');
+  res.textContent='→ '+( moodAdvice[key]||'Terus pantau kondisimu hari ini ya.');
+  res.classList.add('show');
+}
+
+// SLEEP CALCULATOR
+function calcSleep(){
+  const val=document.getElementById('wake-time').value;
+  if(!val)return;
+  const [wh,wm]=val.split(':').map(Number);
+  const wakeMin=wh*60+wm;
+  const cycles=[6,5,4,3];
+  const res=document.getElementById('sleep-results');
+  res.innerHTML='<div style="font-family:var(--mono);font-size:0.65rem;color:var(--muted);margin-bottom:8px;letter-spacing:0.08em">WAKTU TIDUR YANG DISARANKAN:</div>';
+  cycles.forEach((c,i)=>{
+    let sleepMin=wakeMin-(c*90+14);
+    if(sleepMin<0)sleepMin+=1440;
+    const sh=Math.floor(sleepMin/60)%24;
+    const sm=sleepMin%60;
+    const fmt=String(sh).padStart(2,'0')+':'+String(sm).padStart(2,'0');
+    const d=document.createElement('div');
+    d.className='sleep-slot'+(i===0?' best':'');
+    d.innerHTML=`<span class="t">${fmt}</span><span class="c">${c} siklus · ${c*1.5} jam</span>`;
+    res.appendChild(d);
+  });
+  const note=document.createElement('p');
+  note.style.cssText='font-family:var(--mono);font-size:0.65rem;color:var(--muted);margin-top:8px;letter-spacing:0.06em';
+  note.textContent='// Termasuk ~14 menit untuk tertidur. Disorot = paling optimal.';
+  res.appendChild(note);
+}
+calcSleep();
+
+// EXPENSE SPLIT
+let people=[];
+function addPerson(){
+  const inp=document.getElementById('exp-name');
+  const name=inp.value.trim();
+  if(!name||people.includes(name))return;
+  people.push(name);
+  inp.value='';
+  renderPeople();
+}
+function removePerson(i){people.splice(i,1);renderPeople();}
+function renderPeople(){
+  const el=document.getElementById('exp-people');
+  el.innerHTML='';
+  people.forEach((p,i)=>{
+    const div=document.createElement('div');
+    div.className='exp-person';
+    div.innerHTML=`${p}<button onclick="removePerson(${i})">✕</button>`;
+    el.appendChild(div);
+  });
+}
+function splitExp(){
+  const total=parseFloat(document.getElementById('exp-total').value);
+  const res=document.getElementById('exp-result');
+  if(!total||people.length===0){res.innerHTML='<p style="font-family:var(--mono);font-size:0.72rem;color:var(--red);">Isi total dan tambahkan orang dulu.</p>';return;}
+  const share=total/people.length;
+  const fmt=n=>new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(n);
+  res.innerHTML='';
+  people.forEach(p=>{
+    const row=document.createElement('div');
+    row.className='exp-result-row';
+    row.innerHTML=`<span class="name">${p}</span><span class="amt">${fmt(share)}</span>`;
+    res.appendChild(row);
+  });
+  const total_row=document.createElement('div');
+  total_row.className='exp-result-row';
+  total_row.style.borderTop='1px solid var(--border2)';
+  total_row.style.marginTop='4px';
+  total_row.innerHTML=`<span class="name" style="color:var(--muted)">Total</span><span class="amt">${fmt(total)}</span>`;
+  res.appendChild(total_row);
+}
+
+// QUOTES
+const quotes=[
+  {text:'Kamu tidak perlu melihat seluruh tangga — cukup ambil satu langkah pertama.',src:'Martin Luther King Jr.'},
+  {text:'Kesehatan adalah investasi, bukan pengeluaran.',src:'Unknown'},
+  {text:'Uang yang paling berharga adalah uang yang bekerja untukmu saat kamu tidur.',src:'Robert G. Allen'},
+  {text:'Tidur adalah bunga majemuk yang dibayar otak untuk belajar.',src:'Matthew Walker'},
+  {text:'Konsistensi mengalahkan intensitas dalam jangka panjang.',src:'Unknown'},
+  {text:'Hidup yang baik dibangun dari kebiasaan kecil yang tidak terlihat.',src:'James Clear'},
+  {text:'Bukan tentang berapa banyak waktu yang kamu punya, tapi apa yang kamu lakukan dengannya.',src:'Unknown'},
+];
+let qi=0;
+function renderQ(){
+  const q=quotes[qi];
+  const qt=document.getElementById('q-text');
+  const qs=document.getElementById('q-src');
+  qt.style.opacity=0;
+  setTimeout(()=>{
+    qt.textContent='"'+q.text+'"';
+    qs.textContent='— '+q.src;
+    qt.style.opacity=1;
+    qt.style.transition='opacity 0.4s ease';
+  },200);
+}
+function nextQq(){qi=(qi+1)%quotes.length;renderQ();}
+function prevQ(){qi=(qi-1+quotes.length)%quotes.length;renderQ();}
+</script>
+</body>
+</html>
